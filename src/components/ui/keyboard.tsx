@@ -482,7 +482,7 @@ const KeystrokePreview = () => {
   return (
     <div
       data-key-preview-layer
-      className="pointer-events-none absolute inset-x-0 bottom-[calc(100%+0.5rem)] flex items-center justify-center pt-2"
+      className="pointer-events-none absolute inset-x-0 bottom-[calc(100%+8px)] flex items-center justify-center pt-2"
       aria-live="polite"
       aria-atomic="true"
     >
@@ -505,13 +505,13 @@ const KeystrokePreview = () => {
               damping: 30,
               mass: 0.5,
             }}
-            className="relative flex items-center justify-center font-mono text-2xl font-black text-neutral-700 dark:text-neutral-200"
+            className="relative flex items-center justify-center font-mono text-[24px] leading-[32px] font-black text-neutral-700 dark:text-neutral-200"
           >
             <motion.span
               initial={{ opacity: 0, scale: 1.2, filter: "blur(10px)" }}
               animate={{ opacity: 0.6, scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 0.05 }}
-              className="text-2xl"
+              className="text-[24px] leading-[32px]"
             >
               {displayKey}
             </motion.span>
@@ -541,8 +541,11 @@ export const Keyboard = ({
       <div
         // ph-no-capture: the ~90 virtual keys would otherwise emit one
         // analytics autocapture event per keystroke.
+        // Everything inside this zoom is sized in px: Safari 26.3 does not
+        // scale rem lengths inside a zoomed element, so the theme's rem-based
+        // --spacing and --radius are pinned to px here.
         className={cn(
-          "ph-no-capture relative mx-auto w-fit [zoom:0.8] sm:[zoom:1.25] md:[zoom:1.5] lg:[zoom:1.75] xl:[zoom:2]",
+          "ph-no-capture relative mx-auto w-fit [--radius:8px] [--spacing:4px] [zoom:0.8] sm:[zoom:1.25] md:[zoom:1.5] lg:[zoom:1.75] xl:[zoom:2]",
           className,
         )}
       >
@@ -716,7 +719,7 @@ export const Keypad = () => {
       <Row>
         <Key
           keyCode="CapsLock"
-          className="w-[2.8rem]"
+          className="w-[44.8px]"
           childrenClassName="items-start justify-end pb-[2px] pl-[4px]"
         >
           <span>caps lock</span>
@@ -736,7 +739,7 @@ export const Keypad = () => {
         </Key>
         <Key
           keyCode="Enter"
-          className="w-[2.85rem]"
+          className="w-[45.6px]"
           childrenClassName="items-end justify-end pr-[4px] pb-[2px]"
         >
           <span>return</span>
@@ -747,7 +750,7 @@ export const Keypad = () => {
       <Row>
         <Key
           keyCode="ShiftLeft"
-          className="w-[3.65rem]"
+          className="w-[58.4px]"
           childrenClassName="items-start justify-end pb-[2px] pl-[4px]"
         >
           <span>shift</span>
@@ -771,7 +774,7 @@ export const Keypad = () => {
         </Key>
         <Key
           keyCode="ShiftRight"
-          className="w-[3.65rem]"
+          className="w-[58.4px]"
           childrenClassName="items-end justify-end pr-[4px] pb-[2px]"
         >
           <span>shift</span>
@@ -800,7 +803,7 @@ export const Keypad = () => {
           <IconCommand className="h-[6px] w-[6px]" />
           <span>command</span>
         </ModifierKey>
-        <Key keyCode="Space" className="w-[8.2rem]" />
+        <Key keyCode="Space" className="w-[131.2px]" />
         <ModifierKey keyCode="MetaRight" className="w-8">
           <IconCommand className="h-[6px] w-[6px]" />
           <span>command</span>
@@ -810,7 +813,7 @@ export const Keypad = () => {
           <span>option</span>
         </ModifierKey>
         {/* Arrow Keys */}
-        <div className="flex h-6 w-[4.9rem] items-center justify-end rounded-[4px] p-[0.5px]">
+        <div className="flex h-6 w-[78.4px] items-center justify-end rounded-[4px] p-[0.5px]">
           <Key keyCode="ArrowLeft" className="!h-6 !w-6">
             <IconCaretLeftFilled className="h-[6px] w-[6px]" />
           </Key>
