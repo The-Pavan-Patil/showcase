@@ -3,6 +3,7 @@ import React, {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useCallback,
@@ -533,6 +534,31 @@ export const Keyboard = ({
   showPreview?: boolean;
   onVirtualKeyPress?: (keyCode: string) => void;
 }) => {
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const [naturalSize, setNaturalSize] = useState<{ width: number; height: number } | null>(
+    null,
+  );
+
+  // The layout box is the keyboard's natural size times its scale, so the
+  // page makes room for the keyboard as drawn.
+  useLayoutEffect(() => {
+    const surface = surfaceRef.current;
+    if (!surface) return;
+
+    const update = () => {
+      const width = surface.offsetWidth;
+      const height = surface.offsetHeight;
+      setNaturalSize((size) =>
+        size?.width === width && size.height === height ? size : { width, height },
+      );
+    };
+
+    update();
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(surface);
+    return () => resizeObserver.disconnect();
+  }, []);
+
   return (
     <KeyboardProvider
       enableSound={enableSound}
@@ -541,16 +567,33 @@ export const Keyboard = ({
       <div
         // ph-no-capture: the ~90 virtual keys would otherwise emit one
         // analytics autocapture event per keystroke.
-        // Everything inside this zoom is sized in px: Safari 26.3 does not
-        // scale rem lengths inside a zoomed element, so the theme's rem-based
-        // --spacing and --radius are pinned to px here.
+        // The keyboard is drawn at its natural size and scaled by
+        // --keyboard-scale with a transform. CSS zoom is not used: Safari
+        // 26.x applies it inconsistently (26.3 leaves rem lengths unscaled and
+        // draws SVG strokes about twice as thick). Everything inside is sized
+        // in px, so the theme's rem-based --spacing and --radius are pinned
+        // to px here and the natural size is the same everywhere.
         className={cn(
-          "ph-no-capture relative mx-auto w-fit [--radius:8px] [--spacing:4px] [zoom:0.8] sm:[zoom:1.25] md:[zoom:1.5] lg:[zoom:1.75] xl:[zoom:2]",
+          "ph-no-capture mx-auto h-[calc(var(--keyboard-height,170px)*var(--keyboard-scale,1))] w-[calc(var(--keyboard-width,400px)*var(--keyboard-scale,1))] [--keyboard-scale:0.8] [--radius:8px] [--spacing:4px] sm:[--keyboard-scale:1.25] md:[--keyboard-scale:1.5] lg:[--keyboard-scale:1.75] xl:[--keyboard-scale:2]",
           className,
         )}
+        style={
+          naturalSize
+            ? ({
+                "--keyboard-width": `${naturalSize.width}px`,
+                "--keyboard-height": `${naturalSize.height}px`,
+              } as React.CSSProperties)
+            : undefined
+        }
       >
-        {showPreview && <KeystrokePreview />}
-        <Keypad />
+        <div
+          ref={surfaceRef}
+          data-keyboard-surface
+          className="relative w-max origin-top-left [transform-style:preserve-3d] [transform:scale3d(var(--keyboard-scale,1),var(--keyboard-scale,1),var(--keyboard-scale,1))]"
+        >
+          {showPreview && <KeystrokePreview />}
+          <Keypad />
+        </div>
       </div>
     </KeyboardProvider>
   );

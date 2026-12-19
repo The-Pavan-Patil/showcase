@@ -109,19 +109,20 @@ test("anonymous keyboard messaging sends from the homepage", async ({ page }, te
   expect(keyboardDuringPress?.height).toBeCloseTo(keyboardBeforePress?.height ?? 0, 2);
   const previewSpacing = await page.evaluate(() => {
     const shell = document.querySelector<HTMLElement>(".quick-message-keyboard > div");
+    const surface = document.querySelector<HTMLElement>("[data-keyboard-surface]");
     const previewLayer = document.querySelector<HTMLElement>("[data-key-preview-layer]");
-    if (!shell || !previewLayer) return null;
+    if (!shell || !surface || !previewLayer) return null;
 
     const shellBox = shell.getBoundingClientRect();
     const previewLayerBox = previewLayer.getBoundingClientRect();
     return {
       gap: shellBox.top - previewLayerBox.bottom,
-      zoom: Number.parseFloat(getComputedStyle(shell).zoom || "1"),
+      scale: new DOMMatrixReadOnly(getComputedStyle(surface).transform).m11,
       previewPaddingTop: getComputedStyle(previewLayer).paddingTop,
     };
   });
   expect(previewSpacing).not.toBeNull();
-  expect(previewSpacing?.gap).toBeCloseTo(8 * (previewSpacing?.zoom ?? 1), 1);
+  expect(previewSpacing?.gap).toBeCloseTo(8 * (previewSpacing?.scale ?? 1), 1);
   expect(previewSpacing?.previewPaddingTop).toBe("8px");
   await page.keyboard.up("h");
   await expect(page.locator("[data-key-preview]").last()).toHaveCount(0, { timeout: 1800 });

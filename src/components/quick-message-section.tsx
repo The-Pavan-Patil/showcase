@@ -69,7 +69,18 @@ function supportsScrollRise() {
   return typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
 }
 
-/** The phone keyboard's width-based zoom, calc(90vw / 400px) in globals.css. */
+/** The keyboard's unscaled surface (ui/keyboard.tsx): its size is the keyboard's natural size. */
+function keyboardSurface(root: ParentNode | null | undefined) {
+  return root?.querySelector<HTMLElement>("[data-keyboard-surface]") ?? null;
+}
+
+/** The scale the keyboard is drawn at, from its surface's transform. */
+function keyboardScale(surface: HTMLElement) {
+  const transform = getComputedStyle(surface).transform;
+  return transform && transform !== "none" ? new DOMMatrixReadOnly(transform).m11 : 1;
+}
+
+/** The phone keyboard's width-based scale, calc(90vw / 400px) in globals.css. */
 function phoneKeyboardZoom() {
   return (window.innerWidth * 0.9) / 400;
 }
@@ -197,7 +208,7 @@ export function QuickMessageSection({ copy }: { copy: QuickMessageCopy }) {
 
     const viewport = window.visualViewport;
     const camera = band.querySelector<HTMLElement>(".quick-message-keyboard-camera");
-    const keyboardRoot = keyboardRef.current?.querySelector<HTMLElement>(":scope > div");
+    const surface = keyboardSurface(keyboardRef.current);
     const textarea = textareaRef.current;
     let smallestView = Number.POSITIVE_INFINITY;
     let frame = 0;
@@ -209,7 +220,7 @@ export function QuickMessageSection({ copy }: { copy: QuickMessageCopy }) {
       // keep the size they had above it, so nothing moves under a finger.
       smallestView = Math.min(smallestView, viewport?.height ?? window.innerHeight);
       band.style.setProperty("--quick-message-view-top", `${viewTop}px`);
-      if (!camera || !keyboardRoot?.offsetHeight || !textarea) return;
+      if (!camera || !surface?.offsetHeight || !textarea) return;
 
       const pinTop = (Number.parseFloat(getComputedStyle(band).top) || 0) - viewTop;
       // Measured against the compact layout the band is folding into, so
@@ -217,7 +228,7 @@ export function QuickMessageSection({ copy }: { copy: QuickMessageCopy }) {
       const keyboardTop = camera.offsetTop - foldingSpace(band, textarea);
       const room = smallestView - pinTop - keyboardTop - COMPOSE_BOTTOM_GAP;
       const widthZoom = phoneKeyboardZoom();
-      const zoom = clamp(room / keyboardRoot.offsetHeight, Math.min(COMPOSE_MIN_ZOOM, widthZoom), widthZoom);
+      const zoom = clamp(room / surface.offsetHeight, Math.min(COMPOSE_MIN_ZOOM, widthZoom), widthZoom);
       band.style.setProperty("--quick-message-compose-zoom", zoom.toFixed(3));
     };
     const schedule = () => {
@@ -448,11 +459,11 @@ function ScrollKeyboard({
 
   useEffect(() => {
     const shell = shellRef.current;
-    const keyboardRoot = shell?.querySelector<HTMLElement>(":scope > div");
+    const surface = keyboardSurface(shell);
     const camera = shell?.parentElement;
     const band = shell?.closest<HTMLElement>(".quick-message-band");
     const track = scrollTrackRef.current;
-    if (!shell || !keyboardRoot || !camera || !band || !track) return;
+    if (!shell || !surface || !camera || !band || !track) return;
 
     const measure = () => {
       const viewportHeight = window.innerHeight;
@@ -462,8 +473,8 @@ function ScrollKeyboard({
 
       // On wider screens the keyboard takes most of the room left under the
       // composer while the band is pinned, as wide as the column allows.
-      const naturalWidth = keyboardRoot.offsetWidth;
-      const naturalHeight = keyboardRoot.offsetHeight;
+      const naturalWidth = surface.offsetWidth;
+      const naturalHeight = surface.offsetHeight;
       if (naturalWidth && naturalHeight) {
         const roomBelow = isPinned
           ? viewportHeight - stickyTop - camera.offsetTop - KEYBOARD_BOTTOM_GAP
@@ -477,8 +488,7 @@ function ScrollKeyboard({
         shell.style.setProperty("--quick-message-keyboard-fit", fit.toFixed(3));
       }
 
-      const zoom = Number.parseFloat(getComputedStyle(keyboardRoot).zoom || "1");
-      const finalWidth = naturalWidth * zoom;
+      const finalWidth = naturalWidth * keyboardScale(surface);
       if (finalWidth) {
         setEntryScale(clamp(shell.clientWidth / finalWidth, 1, KEYBOARD_ENTRY_SCALE));
       }
@@ -503,7 +513,7 @@ function ScrollKeyboard({
 
     measure();
     const resizeObserver = new ResizeObserver(measure);
-    [shell, keyboardRoot, band, track].forEach((element) => resizeObserver.observe(element));
+    [shell, surface, band, track].forEach((element) => resizeObserver.observe(element));
     window.addEventListener("resize", measure);
 
     return () => {
