@@ -23,6 +23,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getPersonId } from "@/lib/structured-data";
 import { SiteFooter } from "@/components/site-footer";
 import { ScrollAccent } from "@/components/scroll-accent";
+import { TitleAccentSlot } from "@/components/title-accent-slot";
 import { getHashHref, getSetupPath, type Locale } from "@/lib/i18n";
 import { getPortfolioContent } from "@/lib/portfolio";
 import { richText } from "@/lib/rich-text";
@@ -50,49 +51,23 @@ const ciIcons: Record<SetupCiState, typeof GitMerge> = {
   completed: CheckCircle2,
 };
 
-function SetupEyebrow({
-  anchor,
-  children,
-  fallback = false,
-}: {
-  anchor: string;
-  children: string;
-  fallback?: boolean;
-}) {
-  return (
-    <p className="eyebrow scroll-accent-eyebrow">
-      <span
-        className={
-          fallback
-            ? "scroll-accent-heading-target scroll-accent-fallback"
-            : "scroll-accent-heading-target"
-        }
-        data-scroll-accent-anchor={anchor}
-        data-scroll-accent-phase="heading"
-        aria-hidden="true"
-      />
-      {children}
-    </p>
-  );
-}
-
 function SetupHeading({
   anchor,
-  eyebrow,
   id,
   title,
   intro,
 }: {
   anchor: string;
-  eyebrow: string;
   id: string;
   title: string;
   intro?: string;
 }) {
   return (
     <div className="setup-section-heading">
-      <SetupEyebrow anchor={anchor}>{eyebrow}</SetupEyebrow>
-      <h2 id={id}>{title}</h2>
+      <h2 id={id}>
+        <TitleAccentSlot anchor={anchor} />
+        {title}
+      </h2>
       {intro ? <p>{richText(intro)}</p> : null}
     </div>
   );
@@ -151,10 +126,8 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <div className="setup-hero-grid">
               <div className="setup-hero-copy">
-                <SetupEyebrow anchor="hero" fallback>
-                  {hero.eyebrow}
-                </SetupEyebrow>
                 <h1 id="setup-title">
+                  <TitleAccentSlot anchor="hero" fallback />
                   {hero.title}{" "}
                   <span className="heading-muted">{hero.titleMuted}</span>
                 </h1>
@@ -193,7 +166,6 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <SetupHeading
               anchor="pipeline"
-              eyebrow={pipeline.eyebrow}
               id="pipeline-heading"
               title={pipeline.title}
               intro={pipeline.intro}
@@ -212,7 +184,6 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <SetupHeading
               anchor="plan"
-              eyebrow={plan.eyebrow}
               id="plan-heading"
               title={plan.title}
               intro={plan.intro}
@@ -268,7 +239,6 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <SetupHeading
               anchor="team"
-              eyebrow={team.eyebrow}
               id="team-heading"
               title={team.title}
               intro={team.intro}
@@ -311,12 +281,15 @@ export function SetupPage({ locale }: { locale: Locale }) {
           className="setup-chaos-section setup-stage"
           id="chaos"
           aria-labelledby="chaos-heading"
+          data-scroll-accent-surface="inverse"
         >
           <Container>
             <div className="setup-chaos-grid">
               <div className="setup-chaos-copy">
-                <SetupEyebrow anchor="chaos">{chaos.eyebrow}</SetupEyebrow>
-                <h2 id="chaos-heading">{chaos.title}</h2>
+                <h2 id="chaos-heading">
+                  <TitleAccentSlot anchor="chaos" />
+                  {chaos.title}
+                </h2>
                 {chaos.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -335,7 +308,6 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <SetupHeading
               anchor="orchestration"
-              eyebrow={orchestration.eyebrow}
               id="orchestration-heading"
               title={orchestration.title}
               intro={orchestration.intro}
@@ -379,7 +351,6 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <SetupHeading
               anchor="handover"
-              eyebrow={handover.eyebrow}
               id="handover-heading"
               title={handover.title}
               intro={handover.intro}
@@ -442,7 +413,6 @@ export function SetupPage({ locale }: { locale: Locale }) {
           <Container>
             <SetupHeading
               anchor="automation"
-              eyebrow={automation.eyebrow}
               id="automation-heading"
               title={automation.title}
               intro={automation.intro}
@@ -502,7 +472,7 @@ export function SetupPage({ locale }: { locale: Locale }) {
           aria-labelledby="desk-heading"
         >
           <Container>
-            <SetupHeading anchor="desk" eyebrow={desk.eyebrow} id="desk-heading" title={desk.title} />
+            <SetupHeading anchor="desk" id="desk-heading" title={desk.title} />
 
             <div className="setup-desk-grid">
               {desk.items.map((item, index) => {

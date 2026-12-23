@@ -144,18 +144,6 @@ export function WorkStack({
       ref={trackRef}
       style={resolveStackStyle(count) as CSSProperties}
     >
-      {/* The accent dot's anchor sits where the pinned eyebrow rests, outside
-          the sticky stage so its document position never depends on scroll. */}
-      <div className="work-stack-anchor-layer" aria-hidden="true">
-        <Container>
-          <span
-            className="scroll-accent-heading-target"
-            data-scroll-accent-anchor="work"
-            data-scroll-accent-phase="heading"
-          />
-        </Container>
-      </div>
-
       <div className="work-stack-stage">
         {/* Live, the heading slides up and away as the stage pins, and the
             deck (the cards and their counter) rises to the middle. */}

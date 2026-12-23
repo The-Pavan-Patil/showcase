@@ -11,6 +11,7 @@ import { QuickMessageSection } from "@/components/quick-message-section";
 import { ScrollAccent } from "@/components/scroll-accent";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteFooter } from "@/components/site-footer";
+import { TitleAccentSlot } from "@/components/title-accent-slot";
 import { getHomePath, getSetupPath, type Locale } from "@/lib/i18n";
 import { getPortfolioContent } from "@/lib/portfolio";
 import { getSiteUrl, resumeUrl } from "@/lib/site";
@@ -109,8 +110,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <div className="section-header-row">
                 <SectionHeading
                   id="work-heading"
-                  eyebrow={ui.home.workEyebrow}
-                  accentSpacer
+                  accentAnchor="work"
                   title={ui.home.workTitle}
                   description={ui.home.workDescription}
                 />
@@ -124,7 +124,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <ExperienceScene
           copy={{
-            experienceEyebrow: ui.home.experienceEyebrow,
+            experienceListAria: ui.home.experienceListAria,
             experienceTitle: ui.home.experienceTitle,
             technologyStackAria: ui.home.technologyStackAria,
             clientProjects: ui.home.clientProjects,
@@ -159,17 +159,11 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Container>
             <div className="contact-card" data-scroll-accent-surface="inverse">
               <div>
-                <p className="eyebrow scroll-accent-eyebrow">
-                  <span
-                    className="scroll-accent-heading-target"
-                    data-scroll-accent-anchor="contact"
-                    data-scroll-accent-phase="heading"
-                    aria-hidden="true"
-                  />
-                  {ui.home.contactEyebrow}
-                </p>
                 <h2 id="contact-heading">
-                  <span>{ui.home.contactTitle}</span>{" "}
+                  <span>
+                    <TitleAccentSlot anchor="contact" />
+                    {ui.home.contactTitle}
+                  </span>{" "}
                   <span className="contact-title-accent">
                     {ui.home.contactTitleAccent}
                   </span>

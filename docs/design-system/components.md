@@ -5,7 +5,7 @@
 | Component | Contract | Implemented with |
 | --- | --- | --- |
 | Container | Centers content, applies responsive gutters, caps width at 72rem | Portfolio-owned div |
-| SectionHeading | Eyebrow, required title, optional muted phrase and description | Portfolio-owned semantic composition |
+| SectionHeading | Required title, optional muted phrase, description and accent-dot stop | Portfolio-owned semantic composition |
 | SiteHeader | Direction-aware desktop opaque shell plus persistent mobile destination and utility layers | Semantic header/nav plus HeroUI Popover |
 | ThemeToggle | Toggles persisted light/dark selection in icon or labeled-menu presentation | HeroUI Button |
 | Button and link variants | Primary, secondary, inverse, icon, text, social, and navigation treatments | Semantic links and HeroUI Button |
@@ -33,7 +33,7 @@ Use Container as the first child of full-width sections. Full-width background, 
 
 ### SectionHeading
 
-Provide one concise eyebrow and a sentence-case title. The optional muted phrase continues the title in the same ink, not a separate heading or a second tone. The component renders h2, so do not use it where the page needs h1 or h3.
+Provide a sentence-case title; home and setup titles stand without an eyebrow. `accentAnchor` makes the title a stop for the accent dot, which lands in front of its first line (`TitleAccentSlot`) without moving the text. The optional muted phrase continues the title in the same ink, not a separate heading or a second tone. The component renders h2, so do not use it where the page needs h1 or h3.
 
 ### SiteHeader
 

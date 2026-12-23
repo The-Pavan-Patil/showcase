@@ -18,7 +18,6 @@ const ja: SetupCopy = {
   },
   hero: {
     ...en.hero,
-    eyebrow: "AIワークフローとセットアップ",
     title: "AIを、",
     titleMuted: "開発チームのように使う。",
     lede:
@@ -37,13 +36,11 @@ const ja: SetupCopy = {
     ]),
   },
   pipeline: {
-    eyebrow: "ループ",
     title: "ひとつの機能を、ブレストから公開まで。",
     intro:
       "計画で機能をタスクに分け、タスクごとに実装・レビュー・テストを回します。テストに失敗したタスクだけが前に戻り、すべてが合格するまで何もマージしません。",
   },
   plan: {
-    eyebrow: "計画",
     title: "書き出すまでは、何も作らない。",
     intro:
       "AIをいちばん使うのはここです。**Claude Opus** とのブレストで、課題、制約、アーキテクチャの選択肢、テストケースを洗い出します。**Spec Kit** がそれをMaster PRDにまとめ、**Beads** がひとつずつレビューできる大きさのタスクに分けます。",
@@ -73,7 +70,6 @@ const ja: SetupCopy = {
     },
   },
   team: {
-    eyebrow: "チーム",
     title: "2つが作り、残りが確かめる。",
     intro:
       "各エージェントはひとつの領域にとどまります。PRDとタスク一覧が、全員を同じ結果に向けておきます。",
@@ -101,7 +97,6 @@ const ja: SetupCopy = {
     ]),
   },
   chaos: {
-    eyebrow: "カオスエンジニアリング",
     title: "唯一の仕事は、ビルドを壊すこと。",
     body: [
       "すべてがうまくいったときにしか動かない箇所を探し出し、ユーザーより先に設計へ負荷をかけます。",
@@ -123,7 +118,6 @@ const ja: SetupCopy = {
     },
   },
   orchestration: {
-    eyebrow: "オーケストレーション",
     title: "大きなシステムに必要なのは、エージェントの数より構造。",
     intro:
       "下の層で作業をまとめきれなくなったときだけ、層をひとつ足します。どの段階でも、唯一の基準は **Git** です。",
@@ -151,7 +145,6 @@ const ja: SetupCopy = {
     ]),
   },
   handover: {
-    eyebrow: "引き継ぎとレビュー",
     title: "引き継ぎファイルでリポジトリをそろえ、マージは自分で。",
     intro:
       "プロジェクトが複数のディレクトリやリポジトリにまたがるときは、引き継ぎファイルを作業と一緒に渡し、フロントエンド、バックエンド、テスト、ドキュメントがずれないようにします。",
@@ -175,7 +168,6 @@ const ja: SetupCopy = {
     },
   },
   automation: {
-    eyebrow: "自動化",
     title: "裏で動くエージェントが報告してくれるので、確認しに行かなくていい。",
     intro:
       "自分が見ていなくても動くエージェントが2つあります。ひとつはコードベースのため、もうひとつは一日のそのほかのためです。",
@@ -197,7 +189,6 @@ const ja: SetupCopy = {
     },
   },
   desk: {
-    eyebrow: "作業環境",
     title: "ハードウェアはシンプルで信頼できるものに。",
     items: [
       {
@@ -225,7 +216,6 @@ const de: SetupCopy = {
   },
   hero: {
     ...en.hero,
-    eyebrow: "AI-Workflow und Setup",
     title: "Ich nutze AI wie ein",
     titleMuted: "Engineering-Team um mich herum.",
     lede:
@@ -244,13 +234,11 @@ const de: SetupCopy = {
     ]),
   },
   pipeline: {
-    eyebrow: "Die Schleife",
     title: "Ein Feature, vom Brainstorming bis zum Release.",
     intro:
       "Die Planung teilt ein Feature in Tasks, und jeder Task bekommt eigenen Build, eigenes Review und eigene Tests. Scheitert ein Test, läuft nur dieser Task zurück. Gemerged wird erst, wenn alle bestehen.",
   },
   plan: {
-    eyebrow: "Planung",
     title: "Gebaut wird erst, was aufgeschrieben ist.",
     intro:
       "Hier setze ich AI am stärksten ein. Ein Brainstorming mit **Claude Opus** arbeitet Problem, Rahmenbedingungen, Architekturoptionen und Testfälle durch. **Spec Kit** macht daraus ein Master PRD, und **Beads** teilt es in Tasks, die klein genug sind, um sie einzeln zu prüfen.",
@@ -283,7 +271,6 @@ const de: SetupCopy = {
     },
   },
   team: {
-    eyebrow: "Das Team",
     title: "Zwei Agents bauen. Der Rest prüft.",
     intro:
       "Jeder Agent bleibt in einer Domäne. PRD und Taskliste richten alle auf dasselbe Ergebnis aus.",
@@ -307,7 +294,6 @@ const de: SetupCopy = {
     ]),
   },
   chaos: {
-    eyebrow: "Chaos Engineering",
     title: "Ein Agent hat nur eine Aufgabe: den Build zu brechen.",
     body: [
       "Er sucht die Stellen, an denen das System nur funktioniert, wenn alles glattläuft, und setzt das Design unter Druck, bevor Nutzer es tun.",
@@ -329,7 +315,6 @@ const de: SetupCopy = {
     },
   },
   orchestration: {
-    eyebrow: "Orchestrierung",
     title: "Größere Systeme brauchen mehr Struktur, nicht mehr Agents.",
     intro:
       "Ich füge eine Ebene erst hinzu, wenn die darunter die Arbeit nicht mehr zusammenhält. Auf jeder Ebene bleibt **Git** die einzige Quelle der Wahrheit.",
@@ -357,7 +342,6 @@ const de: SetupCopy = {
     ]),
   },
   handover: {
-    eyebrow: "Übergabe und Review",
     title: "Übergabedateien halten Repos im Gleichschritt. Der Merge bleibt bei mir.",
     intro:
       "Wenn ein Projekt mehrere Verzeichnisse oder Repositories umfasst, reist eine Übergabedatei mit der Arbeit, damit Frontend, Backend, Tests und Docs nicht auseinanderlaufen.",
@@ -381,7 +365,6 @@ const de: SetupCopy = {
     },
   },
   automation: {
-    eyebrow: "Automatisierung",
     title: "Agents im Hintergrund melden sich, ich muss nicht nachsehen.",
     intro:
       "Zwei Agents laufen, ohne dass ich zusehe: einer für die Codebasis, einer für den Rest des Tages.",
@@ -408,7 +391,6 @@ const de: SetupCopy = {
     },
   },
   desk: {
-    eyebrow: "Arbeitsplatz",
     title: "Die Hardware bleibt einfach und zuverlässig.",
     items: [
       {

@@ -44,15 +44,14 @@ export type UiCopy = {
   };
   home: {
     scrollDown: string;
-    workEyebrow: string;
     workTitle: string;
     workDescription: string;
     workCount: string;
-    experienceEyebrow: string;
+    /** Accessible name of the pinned scene's company index. */
+    experienceListAria: string;
     experienceTitle: string;
     experienceDescription: string;
     aiWorkflow: {
-      eyebrow: string;
       title: string;
       cta: string;
       /** Accessible name of the home section's list of steps. */
@@ -102,7 +101,6 @@ export type UiCopy = {
     downloadResume: string;
     portraitAlt: string;
     quickMessage: {
-      eyebrow: string;
       title: string;
       muted: string;
       description: string;
@@ -121,7 +119,6 @@ export type UiCopy = {
       honeypotLabel: string;
       characterCount: string;
     };
-    contactEyebrow: string;
     contactTitle: string;
     /** Second line of the contact title; it fades like the hero accent. */
     contactTitleAccent: string;
@@ -266,17 +263,15 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
     },
     home: {
       scrollDown: "Scroll down for proof.",
-      workEyebrow: "Case studies",
       workTitle: "Proof of work.",
       workDescription:
         "Three products that show how I approach learning systems, synchronization, multilingual experiences, and reliable delivery.",
       workCount: "03 case studies",
-      experienceEyebrow: "Experience",
+      experienceListAria: "Experience",
       experienceTitle: "Track record.",
       experienceDescription:
         "Experience across client products, internal platforms, cloud operations, and real-time research systems.",
       aiWorkflow: {
-        eyebrow: "AI workflow",
         title: "How I build with AI.",
         cta: "View my full setup",
         stepsAria: "The four steps of my AI workflow",
@@ -369,7 +364,6 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
       downloadResume: "Open résumé",
       portraitAlt: "Pavan Patil smiling outdoors at night",
       quickMessage: {
-        eyebrow: "Anonymous message",
         title: "Type something here",
         muted: "and press return.",
         description:
@@ -389,7 +383,6 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
         honeypotLabel: "Website",
         characterCount: "{count}/500",
       },
-      contactEyebrow: "Contact",
       contactTitle: "Bring me the problem.",
       contactTitleAccent: "I’ll handle it.",
       contactDescription:
@@ -532,17 +525,15 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
     },
     home: {
       scrollDown: "スクロールして実績を見る",
-      workEyebrow: "ケーススタディ",
       workTitle: "仕事で証明。",
       workDescription:
         "学習システム、同期、多言語体験、安定したリリースにどう取り組んだかを示す3つのプロダクトです。",
       workCount: "03 ケーススタディ",
-      experienceEyebrow: "経験",
+      experienceListAria: "経験",
       experienceTitle: "積み重ねてきた実績。",
       experienceDescription:
         "クライアント向けプロダクト、社内基盤、クラウド運用、リアルタイム研究システムでの経験があります。",
       aiWorkflow: {
-        eyebrow: "AIワークフロー",
         title: "AIと進める開発。",
         cta: "セットアップ全体を見る",
         stepsAria: "AIワークフローの4つのステップ",
@@ -635,7 +626,6 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
       downloadResume: "履歴書を開く",
       portraitAlt: "夜の屋外で笑っているPavan Patil",
       quickMessage: {
-        eyebrow: "匿名メッセージ",
         title: "ここに入力して",
         muted: "Returnで送信。",
         description:
@@ -655,7 +645,6 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
         honeypotLabel: "Webサイト",
         characterCount: "{count}/500",
       },
-      contactEyebrow: "連絡",
       contactTitle: "その課題、",
       contactTitleAccent: "任せてください。",
       contactDescription:
@@ -797,17 +786,15 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
     },
     home: {
       scrollDown: "Nach unten scrollen – hier sind die Belege.",
-      workEyebrow: "Fallstudien",
       workTitle: "Belege meiner Arbeit.",
       workDescription:
         "Drei Produkte, die zeigen, wie ich Lernsysteme, Synchronisierung, mehrsprachige Erlebnisse und zuverlässige Lieferung angehe.",
       workCount: "03 Fallstudien",
-      experienceEyebrow: "Erfahrung",
+      experienceListAria: "Erfahrung",
       experienceTitle: "Mein Werdegang.",
       experienceDescription:
         "Erfahrung mit Kundenprodukten, internen Plattformen, Cloud-Betrieb und Echtzeit-Forschungssystemen.",
       aiWorkflow: {
-        eyebrow: "AI-Workflow",
         title: "So entwickle ich mit AI.",
         cta: "Mein vollständiges Setup ansehen",
         stepsAria: "Die vier Schritte meines AI-Workflows",
@@ -900,7 +887,6 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
       downloadResume: "Lebenslauf öffnen",
       portraitAlt: "Pavan Patil lächelt nachts im Freien",
       quickMessage: {
-        eyebrow: "Anonyme Nachricht",
         title: "Schreib etwas hier",
         muted: "und drück Return.",
         description:
@@ -920,7 +906,6 @@ export const uiCopyByLocale: Record<Locale, UiCopy> = {
         honeypotLabel: "Website",
         characterCount: "{count}/500",
       },
-      contactEyebrow: "Kontakt",
       contactTitle: "Gib mir das Problem.",
       contactTitleAccent: "Ich kümmere mich darum.",
       contactDescription:

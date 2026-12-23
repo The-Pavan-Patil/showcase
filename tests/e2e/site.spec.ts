@@ -78,7 +78,6 @@ test("anonymous keyboard messaging sends from the homepage", async ({ page }, te
     }),
   ).toBe(true);
   await quickMessage.scrollIntoViewIfNeeded();
-  await expect(page.getByText("Anonymous message")).toBeVisible();
   await expect(page.getByRole("heading", { name: /type something here/i })).toBeVisible();
 
   const textarea = page.getByRole("textbox", { name: "Message" });
@@ -207,11 +206,10 @@ test("phones compose the anonymous message above the device keyboard", async ({ 
     return height;
   });
 
-  // The eyebrow, the message and the on-screen keyboard all fit above it.
+  // The message and the on-screen keyboard both fit above it.
   await expect.poll(() => keyboard.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(visible);
-  const eyebrow = await band.locator(".eyebrow").boundingBox();
   const field = await textarea.boundingBox();
-  expect(eyebrow?.y).toBeGreaterThanOrEqual(0);
+  expect(field?.y).toBeGreaterThanOrEqual(0);
   expect((field?.y ?? 0) + (field?.height ?? 0)).toBeLessThan(visible);
   const keyboardAbove = await keyboard.boundingBox();
 
@@ -632,7 +630,7 @@ test("the single accent dot follows headings and Experience timeline nodes", asy
     return box ? { x: box.x + box.width / 2, y: box.y + box.height / 2 } : { x: -1, y: -1 };
   }
 
-  // Leaving the hero, the dot slides straight to the work eyebrow: no detour
+  // Leaving the hero, the dot slides straight to the work title: no detour
   // to the edge of the page.
   await page.evaluate(() => window.scrollTo(0, 300));
   await expect(traveler).toHaveAttribute("data-phase", "heading");
@@ -641,15 +639,15 @@ test("the single accent dot follows headings and Experience timeline nodes", asy
   await expect(traveler).toHaveAttribute("data-phase", "heading");
 
   // As Selected Work pins, its heading slides up at the page's speed, and
-  // the dot rides the eyebrow up with it...
+  // the dot rides up in front of the title...
   await page.locator(".work-stack").evaluate((track) => {
     window.scrollTo(0, track.getBoundingClientRect().top + window.scrollY + 8);
   });
   await expect(traveler).toHaveAttribute("data-active-anchor", "work");
-  const eyebrowSlot = page.locator(".work-stack-head .scroll-accent-heading-target");
+  const workSlot = page.locator("#work-heading .title-accent-slot");
   await expect
     .poll(async () => {
-      const slot = (await eyebrowSlot.boundingBox())!;
+      const slot = (await workSlot.boundingBox())!;
       const dot = await center();
       return Math.hypot(dot.x - (slot.x + slot.width / 2), dot.y - (slot.y + slot.height / 2));
     })
@@ -692,8 +690,8 @@ test("the single accent dot follows headings and Experience timeline nodes", asy
   await expect(traveler).toHaveAttribute("data-phase", "heading");
   await expect.poll(opacity).toBeGreaterThan(0.9);
 
-  // Landed on an eyebrow that scrolls with the page, the dot is docked: it
-  // moves with the eyebrow in the same frame as a scroll, not a frame
+  // Landed on a title that scrolls with the page, the dot is docked: it
+  // moves with the title in the same frame as a scroll, not a frame
   // behind it (which shook on phones).
   await expect(traveler).toHaveAttribute("data-landed", "true");
   await expect(traveler).toHaveAttribute("data-docked", "true");
@@ -718,7 +716,7 @@ test("the single accent dot follows headings and Experience timeline nodes", asy
   await expect(traveler).toHaveAttribute("data-phase", "hidden");
   await expect.poll(opacity).toBeLessThan(0.1);
 
-  // Back on the quick message's eyebrow.
+  // Back on the quick message's title.
   await activate("message");
   await expect(traveler).toHaveAttribute("data-phase", "heading");
   await expect.poll(opacity).toBeGreaterThan(0.9);
@@ -731,7 +729,7 @@ test("the single accent dot follows headings and Experience timeline nodes", asy
     })
     .toBeLessThan(2);
 
-  // Contact is the last eyebrow: at the end of the page the dot stays on it
+  // Contact is the last title: at the end of the page the dot stays on it
   // while it is still in view below the header (desktop), and fades once it
   // has scrolled away (phones, where the footer is taller than the screen).
   await page.evaluate(() => {
@@ -750,6 +748,44 @@ test("the single accent dot follows headings and Experience timeline nodes", asy
       .toBeLessThan(2);
   } else {
     await expect.poll(opacity).toBeLessThan(0.1);
+  }
+});
+
+test("the accent dot's place hangs in front of each title without moving it", async ({ page }, testInfo) => {
+  test.skip(!["chromium", "mobile-chromium", "mobile-webkit"].includes(testInfo.project.name));
+
+  for (const path of ["/", "/ja", "/de", "/setup"]) {
+    await page.goto(path);
+    await expect(page.locator("main .title-accent-slot").first()).toBeAttached();
+    const slots = await page.locator("main .title-accent-slot").evaluateAll((elements) =>
+      elements.map((slot) => {
+        const title = slot.closest("h1, h2")!;
+        // The first line of the title's visible text.
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+        let text = walker.nextNode();
+        while (text && (!text.textContent?.trim() || text.parentElement?.closest(".sr-only"))) {
+          text = walker.nextNode();
+        }
+        const range = document.createRange();
+        range.selectNodeContents(text!);
+        const line = range.getClientRects()[0];
+        const dot = slot.getBoundingClientRect();
+        return {
+          anchor: slot.getAttribute("data-scroll-accent-anchor"),
+          left: dot.left,
+          gap: line.left - dot.right,
+          onFirstLine: dot.top > line.top && dot.bottom < line.bottom,
+        };
+      }),
+    );
+
+    expect(slots.length).toBeGreaterThan(4);
+    for (const slot of slots) {
+      expect(slot.left, `${path} ${slot.anchor}`).toBeGreaterThanOrEqual(0);
+      expect(slot.gap, `${path} ${slot.anchor}`).toBeGreaterThan(4);
+      expect(slot.gap, `${path} ${slot.anchor}`).toBeLessThan(28);
+      expect(slot.onFirstLine, `${path} ${slot.anchor}`).toBe(true);
+    }
   }
 });
 
@@ -772,7 +808,7 @@ test("the accent dot rides the page and the pinned Work stage without script fra
     return bounds.top + bounds.height / 2;
   };
 
-  // Mid-flight to the Work eyebrow, the dot moves with the page.
+  // Mid-flight to the Work title, the dot moves with the page.
   await page.locator('[data-scroll-accent-anchor="work"]').evaluate((work) => {
     const section = work.closest("section")!;
     window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.7 + 20);
@@ -1141,12 +1177,10 @@ test("AI workflow scene types the title, deals the cards, then connects them", a
   await expect(cta).toHaveAttribute("href", "/setup");
   await expect.poll(() => ctaRow.evaluate(opacityOf)).toBeGreaterThan(0.95);
 
-  // The eyebrow sits top left, the title centred, the CTA centred under the cards.
+  // The title sits centred, the CTA centred under the cards.
   const viewport = page.viewportSize()!;
-  const eyebrow = (await scene.locator(".workflow-scene-eyebrow").boundingBox())!;
   const title = (await page.locator(".workflow-scene-title").boundingBox())!;
   const button = (await cta.boundingBox())!;
-  expect(eyebrow.x).toBeLessThan(viewport.width * 0.1);
   expect(Math.abs(title.x + title.width / 2 - viewport.width / 2)).toBeLessThan(4);
   expect(Math.abs(button.x + button.width / 2 - viewport.width / 2)).toBeLessThan(4);
   expect(button.y).toBeGreaterThan(viewport.height * 0.8);

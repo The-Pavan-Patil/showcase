@@ -125,7 +125,7 @@ Keep the conversion direct: open role context, anonymous one-way message, email 
 - Use an en dash for ranges and a middle dot for compact metadata.
 - Write ranges without spaces around the dash: “Nov 2025–Present”, “Jun–Jul 2026”.
 - Separate a product name from its description with a colon: “Echo: Hero Design System Documentation Platform”.
-- Keep eyebrows to one to three words; they label a section rather than make a claim.
+- Home and setup section titles have no eyebrow; the accent dot stands in front of the title instead. Where eyebrows remain (case studies, writing, 404), keep them to one to three words; they label a section rather than make a claim.
 - Use the ellipsis character (…), not three dots.
 - Write “1,000+” and “<100 ms” exactly when supported by evidence.
 

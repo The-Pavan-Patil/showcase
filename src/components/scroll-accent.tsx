@@ -7,7 +7,7 @@ import { clamp } from "@/lib/utils";
 
 /**
  * The accent dot. It is not scrubbed along a path: as each section enters the
- * viewport the dot is handed a new target (that section's eyebrow, or an
+ * viewport the dot is handed a new target (the front of its title, or an
  * Experience timeline node) and flies there on its own, on a spring with a
  * slight curve. Once landed it rides the target; if the target scrolls up
  * under the header the dot lets go and floats just below it until the next
@@ -271,7 +271,7 @@ function getPinRange(stage: HTMLElement | null) {
   return { from, to: Math.max(from, to) };
 }
 
-/** A stop on an eyebrow that rides `stage` while it is pinned. */
+/** A stop on a title that rides `stage` while it is pinned. */
 function stickyStopFrom(
   element: HTMLElement,
   stage: HTMLElement | null,
@@ -286,6 +286,27 @@ function stickyStopFrom(
     ? clamp(window.scrollY - range.from, 0, range.to - range.from)
     : 0;
   return { ...stop, y: stop.y - shift, stick: range };
+}
+
+/** How far `element` is moved down by its transform (negative: up). */
+function translationOf(element: HTMLElement | null) {
+  const transform = element ? getComputedStyle(element).transform : "none";
+  return transform && transform !== "none" ? new DOMMatrixReadOnly(transform).m42 : 0;
+}
+
+/**
+ * The Selected Work title. As its stage pins, the heading slides up at the
+ * page's speed, so the title moves with the page as if nothing were pinned.
+ * Measured from further down, both the pin and the slide are taken out.
+ */
+function workTitleStop(work: HTMLElement): ScrollAccentStop {
+  const stop = stickyStopFrom(
+    work,
+    work.closest<HTMLElement>(".work-stack-stage"),
+    sectionEntry(work),
+  );
+  const slide = translationOf(work.closest<HTMLElement>(".work-stack-head"));
+  return { ...stop, y: stop.y - slide, stick: undefined };
 }
 
 function isOpenProjectNode(element: HTMLElement) {
@@ -373,12 +394,11 @@ function buildHomeStops(floatLine: number): ScrollAccentStop[] | null {
 
   const stops: ScrollAccentStop[] = [hero];
   // As the work stage pins, its heading slides away at the page's speed, so
-  // the dot rides the eyebrow like any other, and hides once it has gone
+  // the dot rides the title like any other, and hides once it has gone
   // under the header while the cards play.
-  const workStop = stopFrom(work, sectionEntry(work));
+  const workStop = workTitleStop(work);
   stops.push(workStop, hiddenStop("work-hidden", workStop.y - floatLine));
-  // The pinned scene has no eyebrow of its own on the timeline; the static
-  // one does.
+  // The Experience title holds still beside its timeline while pinned.
   if (experience) {
     stops.push(
       stickyStopFrom(
@@ -389,7 +409,7 @@ function buildHomeStops(floatLine: number): ScrollAccentStop[] | null {
     );
   }
   stops.push(...experienceNodeStops(experienceSection));
-  // The workflow eyebrow rides its stage while the cards are dealt.
+  // The workflow title rides its stage while the cards are dealt.
   stops.push(
     stickyStopFrom(
       workflow,
@@ -403,8 +423,8 @@ function buildHomeStops(floatLine: number): ScrollAccentStop[] | null {
     stickyStopFrom(message, message.closest<HTMLElement>(".quick-message-band"), sectionEntry(message)),
   );
   if (contact) {
-    // The last eyebrow: the dot stays on it to the end of the page, and
-    // fades only if the eyebrow scrolls up under the header.
+    // The last title: the dot stays on it to the end of the page, and
+    // fades only if the title scrolls up under the header.
     const contactStop = stopFrom(contact, sectionEntry(contact));
     stops.push(contactStop, hiddenStop("end-hidden", contactStop.y - floatLine));
   } else {
@@ -413,7 +433,7 @@ function buildHomeStops(floatLine: number): ScrollAccentStop[] | null {
   return ordered(stops);
 }
 
-/** Any other page: eyebrow to eyebrow in document order. */
+/** Any other page: title to title in document order. */
 function buildGenericStops(): ScrollAccentStop[] | null {
   const main = document.getElementById("main-content");
   if (!main) return null;
@@ -706,6 +726,8 @@ export function ScrollAccent() {
     if (isScrollSettling()) handleSectionJump();
     motionQuery.addEventListener("change", handleMotionPreference);
     void document.fonts?.ready.then(measure);
+    // A font arriving later (Japanese) shifts where a centred title starts.
+    document.fonts?.addEventListener("loadingdone", measure);
     measure();
 
     return () => {
@@ -717,6 +739,7 @@ export function ScrollAccent() {
       window.removeEventListener(SECTION_JUMP_END, handleSectionJumpEnd);
       window.clearTimeout(settleTimer);
       motionQuery.removeEventListener("change", handleMotionPreference);
+      document.fonts?.removeEventListener("loadingdone", measure);
       details.forEach((element) => element.removeEventListener("toggle", measure));
       resizeObserver?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);

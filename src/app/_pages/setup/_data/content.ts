@@ -20,7 +20,6 @@ export type SetupCiState = "merged" | "progress" | "failed" | "completed";
 export type SetupCopy = {
   schema: { name: string; description: string };
   hero: {
-    eyebrow: string;
     title: string;
     titleMuted: string;
     lede: string;
@@ -30,9 +29,8 @@ export type SetupCopy = {
     indexPath: string;
     index: Array<{ file: string; label: string; target: SetupSectionId }>;
   };
-  pipeline: { eyebrow: string; title: string; intro: string };
+  pipeline: { title: string; intro: string };
   plan: {
-    eyebrow: string;
     title: string;
     intro: string;
     prd: {
@@ -51,7 +49,6 @@ export type SetupCopy = {
     };
   };
   team: {
-    eyebrow: string;
     title: string;
     intro: string;
     caption: string;
@@ -59,7 +56,6 @@ export type SetupCopy = {
     rows: Array<{ role: string; agent: string; stage: string; focus: string }>;
   };
   chaos: {
-    eyebrow: string;
     title: string;
     body: string[];
     log: {
@@ -71,7 +67,6 @@ export type SetupCopy = {
     };
   };
   orchestration: {
-    eyebrow: string;
     title: string;
     intro: string;
     aria: string;
@@ -80,7 +75,6 @@ export type SetupCopy = {
     steps: Array<{ tool: string; text: string; when: string }>;
   };
   handover: {
-    eyebrow: string;
     title: string;
     intro: string;
     file: {
@@ -90,7 +84,6 @@ export type SetupCopy = {
     rules: { dontTitle: string; dont: string[]; doTitle: string; do: string[] };
   };
   automation: {
-    eyebrow: string;
     title: string;
     intro: string;
     ci: {
@@ -101,7 +94,6 @@ export type SetupCopy = {
     personal: { title: string; tag: string; aria: string; tasks: string[] };
   };
   desk: {
-    eyebrow: string;
     title: string;
     items: Array<{ title: string; text: string }>;
   };
@@ -115,7 +107,6 @@ export const setupContent: SetupCopy = {
       "Pavan Patil's AI-assisted software workflow across planning, implementation, testing, review, automation, and hardware setup.",
   },
   hero: {
-    eyebrow: "AI workflow and setup",
     title: "I use AI like an",
     titleMuted: "engineering team around me.",
     lede:
@@ -135,13 +126,11 @@ export const setupContent: SetupCopy = {
     ],
   },
   pipeline: {
-    eyebrow: "The loop",
     title: "One feature, from brainstorm to ship.",
     intro:
       "Planning splits a feature into tasks, and every task gets its own build, review and test run. When a test fails, only that task loops back. Nothing merges until all of them pass.",
   },
   plan: {
-    eyebrow: "Plan",
     title: "Nothing gets built before it is written down.",
     intro:
       "This is where I lean on AI the most. A brainstorm with **Claude Opus** works through the problem, constraints, architecture options and test cases. **Spec Kit** turns it into a Master PRD, and **Beads** splits that into tasks small enough to review one by one.",
@@ -182,7 +171,6 @@ export const setupContent: SetupCopy = {
     },
   },
   team: {
-    eyebrow: "The team",
     title: "Two agents build. The rest check the work.",
     intro:
       "Each agent stays inside one domain. The PRD and the task list keep all of them pointed at the same result.",
@@ -224,7 +212,6 @@ export const setupContent: SetupCopy = {
     ],
   },
   chaos: {
-    eyebrow: "Chaos engineering",
     title: "One agent's only job is to break the build.",
     body: [
       "It hunts for the places where the system works only when everything goes right, and puts that pressure on the design before users do.",
@@ -247,7 +234,6 @@ export const setupContent: SetupCopy = {
     },
   },
   orchestration: {
-    eyebrow: "Orchestration",
     title: "Bigger systems get more structure, not more agents.",
     intro:
       "I add a layer only when the one below stops holding the work together. At every level, **Git** stays the single source of truth.",
@@ -278,7 +264,6 @@ export const setupContent: SetupCopy = {
     ],
   },
   handover: {
-    eyebrow: "Handover and review",
     title: "Handover files keep repos in step. The merge stays with me.",
     intro:
       "When a project spans several directories or repositories, a handover file travels with the work, so frontend, backend, tests and docs don't drift apart.",
@@ -306,7 +291,6 @@ export const setupContent: SetupCopy = {
     },
   },
   automation: {
-    eyebrow: "Automation",
     title: "Background agents report back, so I don't go checking.",
     intro:
       "Two agents run without me watching: one for the codebase, one for the rest of the day.",
@@ -328,7 +312,6 @@ export const setupContent: SetupCopy = {
     },
   },
   desk: {
-    eyebrow: "Working setup",
     title: "The hardware stays simple and reliable.",
     items: [
       {

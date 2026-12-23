@@ -35,7 +35,7 @@ const RISE_SPAN = 0.25;
  *
  * When the stage pins, it holds still for HOLD_VIEWPORTS × the viewport
  * height of scroll before the timeline starts travelling, so the dot has
- * time to fly from the eyebrow to the first company. After the hold the
+ * time to fly from the title to the first company. After the hold the
  * timeline moves one-to-one with the scroll and the dot steps down node by
  * node as each one reaches the focus line.
  *
@@ -99,7 +99,7 @@ type SceneLayout = {
 type ExperienceSceneProps = {
   copy: Pick<
     UiCopy["home"],
-    | "experienceEyebrow"
+    | "experienceListAria"
     | "experienceTitle"
     | "technologyStackAria"
     | "clientProjects"
@@ -333,7 +333,7 @@ export function ExperienceScene({ copy, experience }: ExperienceSceneProps) {
   // reaches them. The first is called during the hold; the rest as they
   // reach the focus line once the timeline moves. The first call waits for
   // at least FIRST_NODE_MIN_PX of scroll, so a header jump that opens the
-  // section at the track's top leaves the dot on the eyebrow until the
+  // section at the track's top leaves the dot on the title until the
   // visitor scrolls.
   const accentOffset = (anchor: string) => {
     const node = placed.get(anchor);
@@ -376,30 +376,13 @@ export function ExperienceScene({ copy, experience }: ExperienceSceneProps) {
             : undefined
         }
       >
-        {/* While pinned, the accent dot's anchor sits where the eyebrow rests,
-            outside the sticky stage so its document position never depends
-            on scroll. */}
-        {isLive ? (
-          <div className="experience-anchor-layer" aria-hidden="true">
-            <Container>
-              <span
-                className="scroll-accent-heading-target"
-                data-scroll-accent-anchor="experience"
-                data-scroll-accent-phase="heading"
-              />
-            </Container>
-          </div>
-        ) : null}
-
         <div className="experience-stage" ref={stageRef}>
           <Container className="experience-layout">
             <div className="experience-aside">
               <div className="experience-head">
                 <SectionHeading
                   id="experience-heading"
-                  eyebrow={copy.experienceEyebrow}
-                  accentAnchor={isLive ? undefined : "experience"}
-                  accentSpacer={isLive}
+                  accentAnchor="experience"
                   title={copy.experienceTitle}
                 />
                 {isLive ? (
@@ -414,7 +397,7 @@ export function ExperienceScene({ copy, experience }: ExperienceSceneProps) {
               </div>
 
               {liveLayout ? (
-                <ol className="experience-index" aria-label={copy.experienceEyebrow}>
+                <ol className="experience-index" aria-label={copy.experienceListAria}>
                   {experience.map((item, index) => (
                     <li key={`${item.company}-${item.role}`}>
                       <button

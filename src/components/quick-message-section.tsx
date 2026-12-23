@@ -15,6 +15,7 @@ import {
 
 import { Keyboard } from "@/components/ui/keyboard";
 import { Container } from "@/components/container";
+import { TitleAccentSlot } from "@/components/title-accent-slot";
 import { onSectionJumpEnd } from "@/lib/section-jump";
 import {
   applyKeyboardInput,
@@ -343,16 +344,8 @@ export function QuickMessageSection({ copy }: { copy: QuickMessageCopy }) {
             onSubmit={handleSubmit}
           >
           <div className="quick-message-copy">
-            <p className="eyebrow scroll-accent-eyebrow">
-              <span
-                className="scroll-accent-heading-target"
-                data-scroll-accent-anchor="message"
-                data-scroll-accent-phase="heading"
-                aria-hidden="true"
-              />
-              {copy.eyebrow}
-            </p>
             <h2 id="quick-message-heading">
+              <TitleAccentSlot anchor="message" />
               {copy.title}
               <span>{copy.muted}</span>
             </h2>

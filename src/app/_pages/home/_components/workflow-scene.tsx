@@ -21,6 +21,7 @@ import {
 } from "react";
 
 import { Container } from "@/components/container";
+import { TitleAccentSlot } from "@/components/title-accent-slot";
 import { richText } from "@/lib/rich-text";
 import type { UiCopy } from "@/lib/ui-copy";
 import { useMediaQuery, useScrollSceneLive } from "@/lib/use-scroll-scene";
@@ -219,21 +220,12 @@ export function WorkflowScene({
       <div className="workflow-scene-track" ref={trackRef}>
         <div className="workflow-scene-stage">
           <Container className="workflow-scene-frame">
-            <p className="eyebrow scroll-accent-eyebrow workflow-scene-eyebrow">
-              <span
-                className="scroll-accent-heading-target"
-                data-scroll-accent-anchor="workflow"
-                data-scroll-accent-phase="heading"
-                aria-hidden="true"
-              />
-              {copy.eyebrow}
-            </p>
-
             <motion.h2
               className="workflow-scene-title"
               id="ai-workflow-heading"
               style={isLive ? ({ "--title-progress": entry } as MotionStyle) : undefined}
             >
+              <TitleAccentSlot anchor="workflow" />
               <span className="sr-only">{fullTitle}</span>
               <span
                 className="workflow-scene-title-text"

@@ -43,6 +43,8 @@
   --selection-foreground: #ffffff;
   --container-page: 2700px;
   --page-gutter: 40px;
+  /* Between the accent dot and the title it stands in front of. */
+  --title-accent-gap: 0.3em;
   --grid-gap: 10px;
   --radius: 0.5rem;
   --radius-card: 1.25rem;
@@ -84,6 +86,8 @@
 @media (max-width: 767px) {
   :root {
     --page-gutter: 20px;
+    /* The dot sits in the middle of the gutter. */
+    --title-accent-gap: 6px;
   }
 }
 
@@ -203,12 +207,6 @@ a {
   text-transform: uppercase;
 }
 
-.scroll-accent-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
 .scroll-accent-heading-target {
   display: block;
   flex: none;
@@ -216,6 +214,16 @@ a {
   height: 0.5rem;
   border-radius: 999px;
   background: transparent;
+}
+
+/* In front of a title (TitleAccentSlot), centred on the capitals of its first
+   line. The margins cancel its width, so it hangs left of the text and the
+   title sits and wraps the same with or without the dot. */
+.title-accent-slot {
+  display: inline-block;
+  margin-right: var(--title-accent-gap);
+  margin-left: calc(-0.5rem - var(--title-accent-gap));
+  vertical-align: calc(0.35em - 0.25rem);
 }
 
 .scroll-accent-fallback {
@@ -1408,7 +1416,7 @@ html[lang="ja"] .hero-copy h1 {
 .section-heading h2,
 .contact-card h2,
 .contribution-card h2 {
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--title-section);
   font-weight: 500;
@@ -1416,6 +1424,9 @@ html[lang="ja"] .hero-copy h1 {
   line-height: 1;
   text-transform: uppercase;
 }
+
+/* Its eyebrow sits above it. */
+.contribution-card h2 { margin-top: 1rem; }
 
 .heading-muted { color: inherit; }
 
@@ -1480,13 +1491,6 @@ html[lang="ja"] .hero-copy h1 {
 }
 .work-stack {
   position: relative;
-}
-.work-stack-anchor-layer {
-  position: absolute;
-  top: calc(var(--work-stage-pad-top) + 0.275rem);
-  right: 0;
-  left: 0;
-  pointer-events: none;
 }
 .work-stack-stage {
   padding: var(--work-stage-pad-top) 0 6rem;
@@ -1666,10 +1670,9 @@ html[lang="ja"] .hero-copy h1 {
   overflow: hidden;
   padding-bottom: 1.5rem;
 }
-/* The heading, as in the AI workflow scene: the eyebrow top left and the
-   title centred, a size smaller. It moves up exactly as far as the page
-   scrolls over the same stretch, so it reads as scrolling away while the
-   deck stays. */
+/* The heading, as in the AI workflow scene: the title centred, a size
+   smaller. It moves up exactly as far as the page scrolls over the same
+   stretch, so it reads as scrolling away while the deck stays. */
 .work-stack[data-live] .work-stack-head {
   position: relative;
   z-index: 1;
@@ -1688,7 +1691,6 @@ html[lang="ja"] .hero-copy h1 {
   display: none;
 }
 .work-stack[data-live] .section-heading h2 {
-  margin-top: clamp(0.75rem, 2svh, 1.25rem);
   font-size: clamp(1.75rem, min(3.2vw, 5.6svh), 2.75rem);
   text-align: center;
   text-wrap: balance;
@@ -2082,9 +2084,6 @@ html[lang="ja"] .hero-copy h1 {
   display: grid;
   gap: clamp(2rem, 5svh, 3rem);
 }
-.workflow-scene-eyebrow {
-  margin: 0;
-}
 .workflow-scene-title {
   --title-progress: 1;
   max-width: 16em;
@@ -2188,9 +2187,8 @@ html[lang="ja"] .hero-copy h1 {
   justify-content: center;
 }
 
-/* Wide, tall screens: eyebrow top left, title centred, the cards scattered
-   in a loose zig-zag below it, the CTA centred under them. Live, the stage
-   pins. */
+/* Wide, tall screens: the title centred, the cards scattered in a loose
+   zig-zag below it, the CTA centred under them. Live, the stage pins. */
 @media (min-width: 1024px) and (min-height: 700px) {
   .workflow-scene-stage {
     display: grid;
@@ -2198,7 +2196,7 @@ html[lang="ja"] .hero-copy h1 {
     padding: 5.5rem 0 2rem;
   }
   .workflow-scene-frame {
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     gap: clamp(1.25rem, 3.5svh, 2.25rem);
   }
   .workflow-scene-slot {
@@ -2730,13 +2728,6 @@ html[lang="ja"] .hero-copy h1 {
    (server render, no script, reduced motion) it is the plain timeline. */
 .experience-track {
   position: relative;
-}
-.experience-anchor-layer {
-  position: absolute;
-  top: calc(var(--experience-stage-pad-top) + 0.275rem);
-  right: 0;
-  left: 0;
-  pointer-events: none;
 }
 .experience-scene[data-live] {
   padding-block: 0;
@@ -3495,7 +3486,7 @@ html[lang="ja"] .about-card-title {
 
 .quick-message-copy h2 {
   max-width: 18ch;
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--title-section);
   font-weight: 500;
@@ -3504,7 +3495,7 @@ html[lang="ja"] .about-card-title {
   text-transform: uppercase;
 }
 
-.quick-message-copy h2 span {
+.quick-message-copy h2 > span:last-child {
   display: block;
   color: inherit;
 }
@@ -3715,21 +3706,17 @@ html[lang="ja"] .about-card-title {
 
 /* Composing on a phone (QuickMessageSection): the band rides the top of the
    part of the screen the device keyboard leaves, the title folds away and
-   the message box shrinks, so the eyebrow, the message and the on-screen
-   keyboard all fit above it. */
+   the message box shrinks, so the message and the on-screen keyboard both
+   fit above it. */
 @media (max-width: 760px) {
   .quick-message-copy {
-    grid-template-rows: auto 1fr;
-    /* Mid-fold the shrinking row frees space; it stays below the rows
-       rather than stretching the eyebrow, whose text would dip. */
+    grid-template-rows: 1fr;
     align-content: start;
     transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .quick-message-copy h2 {
     min-height: 0;
-    transition:
-      margin-top 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 180ms ease;
+    transition: opacity 180ms ease;
   }
   .quick-message-textarea {
     height: 6.5rem;
@@ -3760,14 +3747,13 @@ html[lang="ja"] .about-card-title {
   .quick-message-band[data-compose] {
     top: calc(var(--quick-message-view-top, 0px) + var(--quick-message-pin-top));
   }
-  .quick-message-band[data-compose] .quick-message-copy { grid-template-rows: auto 0fr; }
+  .quick-message-band[data-compose] .quick-message-copy { grid-template-rows: 0fr; }
   .quick-message-band[data-compose] .quick-message-copy h2,
   .quick-message-band[data-compose] .quick-message-label,
   .quick-message-band[data-compose] .quick-message-meta > span {
     overflow: hidden;
     opacity: 0;
   }
-  .quick-message-band[data-compose] .quick-message-copy h2 { margin-top: 0; }
   .quick-message-band[data-compose] .quick-message-composer { grid-template-rows: 0fr auto auto; }
   .quick-message-band[data-compose] .quick-message-label { margin-bottom: 0; }
   .quick-message-band[data-compose] .quick-message-meta { grid-template-rows: auto 0fr; row-gap: 0; }
@@ -3790,19 +3776,11 @@ html[lang="ja"] .about-card-title {
   .quick-message-band[data-compose] .quick-message-keyboard > div {
     --keyboard-scale: var(--quick-message-compose-zoom, calc(90vw / 400px)) !important;
   }
-  /* The travelling dot is measured against the band at rest; while
-     composing, the eyebrow shows its own. */
+  /* The dot is measured against the band at rest; while composing, the
+     title it stands in front of is folded away, so it hides too. */
   html:has(.quick-message-band[data-compose]) .scroll-accent-traveler {
     opacity: 0 !important;
     transition: none !important;
-  }
-  .quick-message-band[data-compose] .scroll-accent-heading-target {
-    background: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
-  }
-  .dark .quick-message-band[data-compose] .scroll-accent-heading-target {
-    background: var(--accent-text);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-text) 12%, transparent);
   }
 }
 
@@ -3820,7 +3798,6 @@ html[lang="ja"] .about-card-title {
    before the footer. */
 .contact-section { padding-bottom: clamp(3rem, 8svh, 6rem); scroll-margin-top: 7rem; }
 .contact-card { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: end; gap: 3rem; overflow: hidden; border-radius: var(--radius-panel); background: var(--foreground); color: var(--background); padding: clamp(2rem, 5vw, 4rem); }
-.contact-card .eyebrow { color: var(--inverse-accent); }
 /* The closing line answers the hero in the hero's own type: heavy, stretched
    upward, two parts, the second fading from ink into the card. Like the
    hero, each part keeps to one line: the type shrinks until the longer part
@@ -3829,7 +3806,6 @@ html[lang="ja"] .about-card-title {
 .contact-card > div:first-child { container-type: inline-size; }
 .contact-card h2 {
   --contact-title-ems: 13.4;
-  margin-top: 1.4rem;
   font-family: var(--font-hero);
   font-size: min(3.4rem, calc(100cqi / var(--contact-title-ems)));
   font-weight: 800;
@@ -3837,7 +3813,7 @@ html[lang="ja"] .about-card-title {
   line-height: 1.12;
 }
 html[lang="de"] .contact-card h2 { --contact-title-ems: 15.2; }
-.contact-card h2 span { display: block; transform: scaleY(1.2); transform-origin: center bottom; }
+.contact-card h2 > span { display: block; transform: scaleY(1.2); transform-origin: center bottom; }
 .contact-card h2 .contact-title-accent {
   background-image: linear-gradient(
     180deg,
@@ -4499,6 +4475,10 @@ html[lang="ja"] .contact-card h2 { --contact-title-ems: 8.3; letter-spacing: 0; 
   padding: 0 0 4rem;
 }
 
+.setup-hero-copy h1 {
+  margin-top: 0;
+}
+
 .setup-hero-copy h1 .heading-muted {
   display: block;
 }
@@ -4607,7 +4587,7 @@ html[lang="ja"] .setup-hero-copy h1 {
 .setup-section-heading h2,
 .setup-chaos-copy h2,
 .setup-closing-quote h2 {
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--title-section);
   font-weight: 500;
@@ -4616,7 +4596,7 @@ html[lang="ja"] .setup-hero-copy h1 {
   text-transform: uppercase;
 }
 
-.setup-section-heading p:not(.eyebrow) {
+.setup-section-heading p {
   max-width: 40rem;
   margin-top: 1.25rem;
   color: var(--muted);
@@ -4883,11 +4863,7 @@ html[lang="ja"] .setup-hero-copy h1 {
   gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-.setup-chaos-copy .eyebrow {
-  color: var(--inverse-accent);
-}
-
-.setup-chaos-copy p:not(.eyebrow) {
+.setup-chaos-copy p {
   max-width: 34rem;
   margin: 1.25rem 0 0;
   color: color-mix(in srgb, var(--background) 68%, transparent);
@@ -5723,6 +5699,7 @@ html[lang="ja"] .setup-hero-copy h1 {
 .setup-closing-quote h2 {
   position: relative;
   z-index: 1;
+  margin-top: 1rem;
   max-width: 18ch;
 }
 
